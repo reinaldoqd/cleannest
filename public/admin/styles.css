@@ -1,0 +1,63 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+#app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.hidden {
+  display: none;
+}
+.card {
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 6px;
+  background: #fafafa;
+}
+form {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+input, textarea, select, button {
+  padding: 8px;
+  font-size: 14px;
+}
+button {
+  cursor: pointer;
+}
+nav {
+  margin: 16px 0;
+}
+nav button {
+  margin-right: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 6px;
+}
+.error {
+  color: red;
+  margin-top: 8px;
+}
+.drag-list {
+  list-style: none;
+  padding: 0;
+}
+.drag-list li {
+  padding: 6px;
+  border: 1px dashed #ccc;
+  margin-bottom: 4px;
+  background: #fff;
+}
+.cards {
+  display: flex;
+  gap: 12px;
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin CMS</title>
+  <link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="login-view" class="card">
+      <h1>Login</h1>
+      <form id="login-form">
+        <label>Email</label>
+        <input type="email" id="login-email" required>
+        <label>Senha</label>
+        <input type="password" id="login-password" required>
+        <button type="submit">Entrar</button>
+      </form>
+      <div id="login-error" class="error"></div>
+    </div>
+
+    <div id="admin-view" class="hidden">
+      <header>
+        <h1>Painel Admin</h1>
+        <button id="logout-btn">Sair</button>
+      </header>
+      <nav>
+        <button data-view="dashboard">Dashboard</button>
+        <button data-view="pages">Pages</button>
+        <button data-view="sections">Sections</button>
+        <button data-view="posts">Posts</button>
+        <button data-view="configs">SiteConfig</button>
+      </nav>
+      <main id="content"></main>
+    </div>
+  </div>
+  <script src="/admin/app.js"></script>
+</body>
+</html>
