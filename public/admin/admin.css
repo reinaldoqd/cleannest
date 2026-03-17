@@ -1,0 +1,57 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f7f7f7;
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  background: #fff;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+form input, form textarea, form select {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px;
+}
+
+button {
+  margin-right: 6px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.sortable li {
+  list-style: none;
+  padding: 8px;
+  background: #fafafa;
+  margin-bottom: 6px;
+  border: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  cursor: grab;
+}
+
+.error {
+  color: red;
+}
