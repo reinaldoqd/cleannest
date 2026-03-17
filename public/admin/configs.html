@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Configurações</title>
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="/admin/dashboard.html">Dashboard</a>
+    <a href="/admin/pages.html">Páginas</a>
+    <a href="/admin/sections.html">Seções</a>
+    <a href="/admin/posts.html">Posts</a>
+    <a href="/admin/configs.html">Configurações</a>
+  </nav>
+  <div class="container">
+    <h1>Configurações</h1>
+    <form id="configForm">
+      <input type="hidden" id="configId" />
+      <input type="text" id="configKey" placeholder="key" required />
+      <input type="text" id="configValue" placeholder="value" required />
+      <button type="submit">Salvar</button>
+    </form>
+    <ul id="configsList"></ul>
+  </div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

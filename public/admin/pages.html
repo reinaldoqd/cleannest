@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Páginas</title>
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="/admin/dashboard.html">Dashboard</a>
+    <a href="/admin/pages.html">Páginas</a>
+    <a href="/admin/sections.html">Seções</a>
+    <a href="/admin/posts.html">Posts</a>
+    <a href="/admin/configs.html">Configurações</a>
+  </nav>
+  <div class="container">
+    <h1>Páginas</h1>
+    <form id="pageForm">
+      <input type="hidden" id="pageId" />
+      <input type="text" id="slug" placeholder="slug" required />
+      <input type="text" id="title" placeholder="title" required />
+      <input type="text" id="metaDescription" placeholder="meta description" />
+      <input type="text" id="heroTitle" placeholder="hero title" />
+      <input type="text" id="heroSubtitle" placeholder="hero subtitle" />
+      <input type="text" id="heroCtaText" placeholder="hero cta text" />
+      <input type="text" id="heroCtaUrl" placeholder="hero cta url" />
+      <button type="submit">Salvar</button>
+    </form>
+    <ul id="pagesList"></ul>
+  </div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

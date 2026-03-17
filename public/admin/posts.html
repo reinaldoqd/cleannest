@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Posts</title>
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="/admin/dashboard.html">Dashboard</a>
+    <a href="/admin/pages.html">Páginas</a>
+    <a href="/admin/sections.html">Seções</a>
+    <a href="/admin/posts.html">Posts</a>
+    <a href="/admin/configs.html">Configurações</a>
+  </nav>
+  <div class="container">
+    <h1>Posts</h1>
+    <form id="postForm">
+      <input type="hidden" id="postId" />
+      <input type="text" id="postSlug" placeholder="slug" required />
+      <input type="text" id="postTitle" placeholder="title" required />
+      <input type="text" id="excerpt" placeholder="excerpt" />
+      <input type="text" id="coverImage" placeholder="coverImage" />
+      <textarea id="body" placeholder="body markdown"></textarea>
+      <label><input type="checkbox" id="published" /> Publicado</label>
+      <button type="submit">Salvar</button>
+    </form>
+    <ul id="postsList"></ul>
+  </div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

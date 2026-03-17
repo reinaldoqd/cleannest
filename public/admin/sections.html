@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Seções</title>
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="/admin/dashboard.html">Dashboard</a>
+    <a href="/admin/pages.html">Páginas</a>
+    <a href="/admin/sections.html">Seções</a>
+    <a href="/admin/posts.html">Posts</a>
+    <a href="/admin/configs.html">Configurações</a>
+  </nav>
+  <div class="container">
+    <h1>Seções</h1>
+    <form id="sectionForm">
+      <input type="hidden" id="sectionId" />
+      <input type="number" id="pageId" placeholder="pageId" required />
+      <input type="number" id="order" placeholder="order" required />
+      <select id="type">
+        <option value="text">text</option>
+        <option value="image">image</option>
+        <option value="cta">cta</option>
+      </select>
+      <input type="text" id="sectionTitle" placeholder="title" />
+      <textarea id="content" placeholder="content"></textarea>
+      <input type="text" id="imageUrl" placeholder="imageUrl" />
+      <input type="text" id="ctaLabel" placeholder="ctaLabel" />
+      <input type="text" id="ctaUrl" placeholder="ctaUrl" />
+      <label><input type="checkbox" id="visible" checked /> Visível</label>
+      <button type="submit">Salvar</button>
+    </form>
+    <h2>Reordenar</h2>
+    <ul id="sectionsList"></ul>
+    <button id="saveOrder">Salvar Ordem</button>
+  </div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

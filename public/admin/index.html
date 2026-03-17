@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Painel Admin</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    nav button { margin-right: 8px; }
+    .hidden { display: none; }
+    .list { margin-top: 10px; }
+    .draggable { padding: 6px; border: 1px solid #ccc; margin: 4px 0; cursor: move; }
+  </style>
+</head>
+<body>
+  <div id="login">
+    <h1>Login Admin</h1>
+    <input id="email" placeholder="email" />
+    <input id="password" type="password" placeholder="senha" />
+    <button onclick="login()">Entrar</button>
+  </div>
+
+  <div id="app" class="hidden">
+    <nav>
+      <button onclick="show('dashboard')">Dashboard</button>
+      <button onclick="show('pages')">Pages</button>
+      <button onclick="show('sections')">Sections</button>
+      <button onclick="show('posts')">Posts</button>
+      <button onclick="show('configs')">Configs</button>
+    </nav>
+
+    <section id="dashboard" class="view">
+      <h2>Dashboard</h2>
+      <div id="summary"></div>
+    </section>
+
+    <section id="pages" class="view hidden">
+      <h2>Pages</h2>
+      <input id="pageSlug" placeholder="slug" />
+      <input id="pageTitle" placeholder="title" />
+      <button onclick="createPage()">Criar</button>
+      <div class="list" id="pageList"></div>
+    </section>
+
+    <section id="sections" class="view hidden">
+      <h2>Sections</h2>
+      <input id="sectionPageId" placeholder="pageId" />
+      <input id="sectionType" placeholder="type (text|image|cta)" />
+      <input id="sectionTitle" placeholder="title" />
+      <input id="sectionContent" placeholder="content" />
+      <button onclick="createSection()">Criar</button>
+      <div class="list" id="sectionList"></div>
+      <button onclick="saveOrder()">Salvar Ordem</button>
+    </section>
+
+    <section id="posts" class="view hidden">
+      <h2>Posts</h2>
+      <input id="postSlug" placeholder="slug" />
+      <input id="postTitle" placeholder="title" />
+      <textarea id="postBody" placeholder="markdown"></textarea>
+      <button onclick="createPost()">Criar</button>
+      <div class="list" id="postList"></div>
+    </section>
+
+    <section id="configs" class="view hidden">
+      <h2>Site Config</h2>
+      <input id="configKey" placeholder="key" />
+      <input id="configValue" placeholder="value" />
+      <button onclick="createConfig()">Criar</button>
+      <div class="list" id="configList"></div>
+    </section>
+  </div>
+
+<script>
+  const tokenKey = 'cms_token';
+
+  function apiFetch(url, options = {}) {
+    const token = localStorage.getItem(tokenKey);
+    return fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': token ? `Bearer ${token}` : '',
+        ...(options.headers || {})
+      }
+    }).then(r => r.json());
+  }
+
+  function login() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    fetch('/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    }).then(r => r.json()).then(data => {
+      if (data.token) {
+        localStorage.setItem(tokenKey, data.token);
+        document.getElementById('login').classList.add('hidden');
+        document.getElementById('app').classList.remove('hidden');
+        loadAll();
+      } else {
+        alert('Credenciais inválidas');
+      }
+    });
+  }
+
+  function show(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function loadAll() {
+    loadDashboard();
+    loadPages();
+    loadSections();
+    loadPosts();
+    loadConfigs();
+  }
+
+  function loadDashboard() {
+    apiFetch('/admin/dashboard/summary').then(data => {
+      document.getElementById('summary').innerText = JSON.stringify(data);
+    });
+  }
+
+  function createPage() {
+    apiFetch('/admin/pages', {
+      method: 'POST',
+      body: JSON.stringify({
+        slug: document.getElementById('pageSlug').value,
+        title: document.getElementById('pageTitle').value
+      })
+    }).then(loadPages);
+  }
+
+  function loadPages() {
+    apiFetch('/admin/pages').then(data => {
+      document.getElementById('pageList').innerHTML = data.map(p =>
+        `<div>${p.id} - ${p.slug} - ${p.title}</div>`
+      ).join('');
+    });
+  }
+
+  function createSection() {
+    apiFetch('/admin/sections', {
+      method: 'POST',
+      body: JSON.stringify({
+        pageId: Number(document.getElementById('sectionPageId').value),
+        type: document.getElementById('sectionType').value,
+        title: document.getElementById('sectionTitle').value,
+        content: document.getElementById('sectionContent').value,
+        order: 1,
+        visible: true
+      })
+    }).then(loadSections);
+  }
+
+  function loadSections() {
+    apiFetch('/admin/sections').then(data => {
+      const list = document.getElementById('sectionList');
+      list.innerHTML = '';
+      data.forEach(s => {
+        const item = document.createElement('div');
+        item.className = 'draggable';
+        item.draggable = true;
+        item.dataset.id = s.id;
+        item.innerText = `${s.order} - ${s.title || ''} (page ${s.pageId})`;
+        list.appendChild(item);
+      });
+      initDrag();
+    });
+  }
+
+  function initDrag() {
+    const list = document.getElementById('sectionList');
+    let dragged;
+    list.querySelectorAll('.draggable').forEach(item => {
+      item.addEventListener('dragstart', e => { dragged = item; });
+      item.addEventListener('dragover', e => { e.preventDefault(); });
+      item.addEventListener('drop', e => {
+        e.preventDefault();
+        if (dragged !== item) list.insertBefore(dragged, item);
+      });
+    });
+  }
+
+  function saveOrder() {
+    const items = Array.from(document.querySelectorAll('#sectionList .draggable'))
+      .map((el, idx) => ({ id: Number(el.dataset.id), order: idx + 1 }));
+    apiFetch('/admin/sections/reorder', {
+      method: 'PATCH',
+      body: JSON.stringify(items)
+    }).then(loadSections);
+  }
+
+  function createPost() {
+    apiFetch('/admin/posts', {
+      method: 'POST',
+      body: JSON.stringify({
+        slug: document.getElementById('postSlug').value,
+        title: document.getElementById('postTitle').value,
+        body: document.getElementById('postBody').value
+      })
+    }).then(loadPosts);
+  }
+
+  function loadPosts() {
+    apiFetch('/admin/posts').then(data => {
+      document.getElementById('postList').innerHTML = data.map(p =>
+        `<div>${p.id} - ${p.title} - ${p.published ? 'Publicado' : 'Rascunho'}
+          <button onclick="togglePublish(${p.id})">Toggle</button>
+        </div>`
+      ).join('');
+    });
+  }
+
+  function togglePublish(id) {
+    apiFetch(`/admin/posts/${id}/publish`, { method: 'PATCH' }).then(loadPosts);
+  }
+
+  function createConfig() {
+    apiFetch('/admin/site-configs', {
+      method: 'POST',
+      body: JSON.stringify({
+        key: document.getElementById('configKey').value,
+        value: document.getElementById('configValue').value
+      })
+    }).then(loadConfigs);
+  }
+
+  function loadConfigs() {
+    apiFetch('/admin/site-configs').then(data => {
+      document.getElementById('configList').innerHTML = data.map(c =>
+        `<div>${c.key}: ${c.value}</div>`
+      ).join('');
+    });
+  }
+
+  if (localStorage.getItem(tokenKey)) {
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    loadAll();
+  }
+</script>
+</body>
+</html>
