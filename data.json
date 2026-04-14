@@ -1,0 +1,7 @@
+{
+  "produto": "Caneta",
+  "quantidade": 10,
+  "preco_unitario": 5.00,
+  "desconto_percentual": 10,
+  "preco_final": 45.00
+}
