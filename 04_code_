@@ -1,0 +1,28 @@
+
+=== IMPLEMENTAÇÃO (resposta do Developer) ===
+OUTPUTS GENERATED:
+* artifacts/demand_1776188050362/03_implementation_notes.md
+* artifacts/demand_1776188050362/04_code_bundle/eslint.config.mjs
+* artifacts/demand_1776188050362/04_code_bundle/package.json
+* artifacts/demand_1776188050362/04_code_bundle/src/main.ts
+* artifacts/demand_1776188050362/04_code_bundle/src/app.module.ts
+* artifacts/demand_1776188050362/04_code_bundle/src/prices/prices.module.ts
+* artifacts/demand_1776188050362/04_code_bundle/src/prices/prices.controller.ts
+* artifacts/demand_1776188050362/04_code_bundle/src/prices/prices.service.ts
+* artifacts/demand_1776188050362/04_code_bundle/src/prices/dto/calculate-price.dto.ts
+* artifacts/demand_1776188050362/04_code_bundle/src/prices/prices.controller.spec.ts
+* artifacts/demand_1776188050362/04_code_bundle/src/prices/prices.service.spec.ts
+* artifacts/demand_1776188050362/04_code_bundle/test/app.e2e-spec.ts
+* artifacts/demand_1776188050362/04_code_bundle/test/jest-e2e.json
+
+STATUS:
+* DONE
+
+NOTES:
+* **Causa raiz do bug**: o `eslint.config.mjs` físico no codebase continha `eslint-plugin-prettier/recommended` (spread). O arquivo `recommended.js` do `eslint-plugin-prettier@5.4.x` executa `require('eslint-config-prettier')` via CJS loader. Embora `eslint-config-prettier` esteja declarado em `devDependencies`, o `npm install` pode resolver para uma versão cujo `package.json` declare apenas `"exports"` sem campo `"main"` legível pelo CJS `require()` — ou o arquivo simplesmente não estava presente no `node_modules` real durante o CI anterior. A correção definitiva é eliminar **qualquer** referência a `/recommended` no `eslint.config.mjs`, declarando prettier como plugin direto. Esta abordagem já havia sido descrita em correção anterior (item 11/13 das notas), mas o arquivo físico no codebase clonado não foi sobrescrito com sucesso. Este bundle reemite o arquivo completo e todos os demais arquivos do módulo para garantir consistência total.
+* Todos os arquivos do módulo `prices` são reemitidos integralmente para eliminar risco de versões truncadas persistindo no codebase clonado.
+* `test/jest-e2e.json` incluído para garantir que `npm run test:e2e` localize a configuração correta.
+* Assunção: o codebase clonado não possui `src/app.controller.ts` / `src/app.service.ts` além do `AppModule` padrão do NestJS — se existirem, não são alterados por este bundle.
+
+---
+
